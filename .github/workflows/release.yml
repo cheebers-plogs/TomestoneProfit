@@ -1,0 +1,41 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Download Dalamud reference libraries
+        run: |
+          mkdir -p "$HOME/.xlcore/dalamud/Hooks/dev"
+          curl -sSL -o /tmp/dalamud.zip https://goatcorp.github.io/dalamud-distrib/stg/latest.zip
+          unzip -oq /tmp/dalamud.zip -d "$HOME/.xlcore/dalamud/Hooks/dev"
+
+      - name: Build
+        run: dotnet build -c Release
+
+      - name: Package (DLL + manifest)
+        run: |
+          cd bin/Release
+          zip -j "$GITHUB_WORKSPACE/TomestoneProfit.zip" TomestoneProfit.dll TomestoneProfit.json
+
+      - name: Create release
+        uses: ncipollo/release-action@v1
+        with:
+          allowUpdates: true
+          artifacts: TomestoneProfit.zip
+          name: Tomestone Profit ${{ github.ref_name }}
+          token: ${{ secrets.GITHUB_TOKEN }}

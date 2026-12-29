@@ -1,0 +1,15 @@
+<Project Sdk="Dalamud.NET.Sdk/15.0.0">
+
+  <PropertyGroup>
+    <Version>1.0.0.0</Version>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <!-- ImGui bindings declare windows-only platform support; Dalamud is windows-only anyway. -->
+    <NoWarn>$(NoWarn);CA1416</NoWarn>
+    <Name>Tomestone Profit</Name>
+    <Author>cheechee</Author>
+    <Punchline>Best item to spend Allagan tomestones on for market-board profit.</Punchline>
+    <Description>Reads tomestone vendor lists from the game's own SpecialShop data, prices everything on your world via Universalis and ranks by gil-per-tome, with an optional greedy spend plan for a tomestone budget.</Description>
+  </PropertyGroup>
+
+</Project>
