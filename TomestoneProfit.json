@@ -1,5 +1,5 @@
 {
-  "Author": "cheechee",
+  "Author": "cheebers",
   "Name": "Tomestone Profit",
   "Punchline": "Find the most profitable way to spend your Allagan tomestones.",
   "Description": "Scans tomestone vendors straight from game data, prices everything on the market board via Universalis, and ranks items by gil per tomestone. Can also build a greedy spend plan for a tomestone budget.",
